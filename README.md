@@ -23,15 +23,7 @@ npm run build
 php artisan serve
 ```
 
-- Loja: http://127.0.0.1:8000
-- Admin: http://127.0.0.1:8000/admin
 
-### Contas seed
-
-| Perfil  | E-mail                   | Senha      |
-|---------|--------------------------|------------|
-| Admin   | admin@markprint.local    | password   |
-| Cliente | cliente@markprint.local  | password   |
 
 ## Docker
 
