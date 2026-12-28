@@ -34,6 +34,9 @@
                 <a href="{{ route('cart') }}" @class(['transition-colors hover:text-mark-yellow', 'text-mark-yellow' => request()->routeIs('cart', 'checkout')])>Carrinho</a>
                 @auth
                     <a href="{{ route('account') }}" @class(['transition-colors hover:text-mark-yellow', 'text-mark-yellow' => request()->routeIs('account', 'orders.*')])>Minha conta</a>
+                    @if (auth()->user()->is_admin)
+                        <a href="{{ route('pos.terminal') }}" class="transition-colors hover:text-mark-yellow">PDV</a>
+                    @endif
                 @endauth
             </nav>
 

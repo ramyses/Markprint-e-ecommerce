@@ -2,7 +2,10 @@
 
 namespace App\Filament\Resources\Orders\Schemas;
 
+use App\Enums\FulfillmentType;
+use App\Enums\OrderSource;
 use App\Enums\OrderStatus;
+use App\Enums\PaymentMethod;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -27,8 +30,32 @@ class OrderForm
                             ))
                             ->disabled()
                             ->dehydrated(false),
-                        TextInput::make('customer_name')->label('Cliente')->required(),
-                        TextInput::make('customer_email')->label('E-mail')->email()->required(),
+                        Select::make('source')
+                            ->label('Origem')
+                            ->options(collect(OrderSource::cases())->mapWithKeys(
+                                fn (OrderSource $source) => [$source->value => $source->label()]
+                            ))
+                            ->disabled()
+                            ->dehydrated(false),
+                        Select::make('fulfillment')
+                            ->label('Entrega')
+                            ->options(collect(FulfillmentType::cases())->mapWithKeys(
+                                fn (FulfillmentType $fulfillment) => [$fulfillment->value => $fulfillment->label()]
+                            ))
+                            ->disabled()
+                            ->dehydrated(false),
+                        Select::make('payment_method')
+                            ->label('Pagamento')
+                            ->options(collect(PaymentMethod::cases())->mapWithKeys(
+                                fn (PaymentMethod $method) => [$method->value => $method->label()]
+                            ))
+                            ->disabled()
+                            ->dehydrated(false),
+                        TextInput::make('customer_name')->label('Contato')->required(),
+                        TextInput::make('company_name')->label('Razão social'),
+                        TextInput::make('trade_name')->label('Nome fantasia'),
+                        TextInput::make('document')->label('CPF/CNPJ'),
+                        TextInput::make('customer_email')->label('E-mail')->email(),
                         TextInput::make('customer_phone')->label('Telefone'),
                         TextInput::make('total_cents')
                             ->label('Total (centavos)')
@@ -39,13 +66,13 @@ class OrderForm
                 Section::make('Entrega')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('shipping_street')->label('Rua')->required(),
+                        TextInput::make('shipping_street')->label('Rua'),
                         TextInput::make('shipping_number')->label('Número'),
                         TextInput::make('shipping_complement')->label('Complemento'),
                         TextInput::make('shipping_district')->label('Bairro'),
-                        TextInput::make('shipping_city')->label('Cidade')->required(),
-                        TextInput::make('shipping_state')->label('UF')->required()->maxLength(2),
-                        TextInput::make('shipping_postal_code')->label('CEP')->required(),
+                        TextInput::make('shipping_city')->label('Cidade'),
+                        TextInput::make('shipping_state')->label('UF')->maxLength(2),
+                        TextInput::make('shipping_postal_code')->label('CEP'),
                     ]),
                 Section::make('Itens')
                     ->schema([

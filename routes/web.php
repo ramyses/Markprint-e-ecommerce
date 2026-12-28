@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Pos\ReceiptController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Store\AccountController;
 use App\Http\Controllers\Store\CatalogController;
 use App\Http\Controllers\Store\HomeController;
 use App\Http\Controllers\Store\OrderController;
+use App\Livewire\Pos\Terminal;
 use App\Livewire\Store\ArtRequestForm;
 use App\Livewire\Store\CartPage;
 use App\Livewire\Store\CheckoutPage;
@@ -32,5 +34,11 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/pedidos/{order}', [OrderController::class, 'show'])->name('orders.show');
+
+Route::middleware('auth')->prefix('pdv')->name('pos.')->group(function () {
+    Route::get('/', Terminal::class)->name('terminal');
+    Route::get('/pedidos/{order}/comprovante', [ReceiptController::class, 'order'])->name('orders.receipt');
+    Route::get('/orcamentos/{quote}/comprovante', [ReceiptController::class, 'quote'])->name('quotes.receipt');
+});
 
 require __DIR__.'/auth.php';

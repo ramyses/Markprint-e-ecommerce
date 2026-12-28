@@ -35,16 +35,23 @@
 
         <div class="space-y-6">
             <div class="mp-panel space-y-2 p-5">
-                <h2 class="font-display text-xl font-bold">Entrega</h2>
-                <p>{{ $order->customer_name }} · {{ $order->customer_email }}</p>
-                <p>
-                    {{ $order->shipping_street }}
-                    @if ($order->shipping_number), {{ $order->shipping_number }} @endif
-                    <br>
-                    {{ $order->shipping_district }} — {{ $order->shipping_city }}/{{ $order->shipping_state }}
-                    <br>
-                    CEP {{ $order->shipping_postal_code }}
-                </p>
+                <h2 class="font-display text-xl font-bold">{{ $order->isPickup() ? 'Retirada' : 'Entrega' }}</h2>
+                <p>{{ $order->displayCustomer() }}@if($order->customer_email) · {{ $order->customer_email }}@endif</p>
+                @if ($order->company_name)
+                    <p class="text-sm text-ink/70">{{ $order->company_name }}@if($order->formattedDocument()) · {{ $order->formattedDocument() }}@endif</p>
+                @endif
+                @if ($order->isPickup())
+                    <p>Retirada na loja MarkPrint.</p>
+                @else
+                    <p>
+                        {{ $order->shipping_street }}
+                        @if ($order->shipping_number), {{ $order->shipping_number }} @endif
+                        <br>
+                        {{ $order->shipping_district }} — {{ $order->shipping_city }}/{{ $order->shipping_state }}
+                        <br>
+                        CEP {{ $order->shipping_postal_code }}
+                    </p>
+                @endif
             </div>
 
             <div class="mp-panel space-y-2 p-5">

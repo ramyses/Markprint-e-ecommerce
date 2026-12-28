@@ -18,6 +18,11 @@ class OrdersTable
             ->columns([
                 TextColumn::make('number')->label('Número')->searchable()->sortable(),
                 TextColumn::make('customer_name')->label('Cliente')->searchable(),
+                TextColumn::make('company_name')->label('Empresa')->searchable()->toggleable(),
+                TextColumn::make('source')
+                    ->label('Origem')
+                    ->badge()
+                    ->formatStateUsing(fn ($state): string => $state?->label() ?? (string) $state),
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()

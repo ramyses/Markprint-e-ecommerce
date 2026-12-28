@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
-use App\Models\ProductOptionValue;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -13,6 +12,8 @@ use Illuminate\Support\Str;
 
 class CartService
 {
+    public function __construct(private readonly ProductPricingService $pricing) {}
+
     public function current(?User $user = null): Cart
     {
         $user ??= auth()->user();
@@ -52,24 +53,9 @@ class CartService
         ?UploadedFile $artwork = null,
     ): CartItem {
         $cart = $this->current();
-        $unitPrice = $product->price_cents;
-        $personalization = [];
-
-        foreach ($selectedOptions as $optionSlug => $valueId) {
-            $value = ProductOptionValue::query()
-                ->with('option')
-                ->whereKey($valueId)
-                ->whereHas('option', fn ($q) => $q->where('product_id', $product->id)->where('slug', $optionSlug))
-                ->firstOrFail();
-
-            $unitPrice += $value->price_adjustment_cents;
-            $personalization[$optionSlug] = [
-                'option' => $value->option->name,
-                'label' => $value->label,
-                'value' => $value->value,
-                'adjustment_cents' => $value->price_adjustment_cents,
-            ];
-        }
+        $priced = $this->pricing->resolve($product, $selectedOptions);
+        $unitPrice = $priced['unit_price_cents'];
+        $personalization = $priced['personalization'];
 
         $artworkPath = null;
         if ($artwork) {

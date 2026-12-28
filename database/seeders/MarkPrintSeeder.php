@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Enums\CustomerType;
 use App\Models\Category;
+use App\Models\Customer;
 use App\Models\Product;
 use App\Models\ProductOption;
 use App\Models\User;
@@ -31,6 +33,18 @@ class MarkPrintSeeder extends Seeder
                 'phone' => '(11) 98888-8888',
                 'password' => Hash::make('password'),
                 'is_admin' => false,
+            ],
+        );
+
+        Customer::query()->updateOrCreate(
+            ['document' => '04252011000110'],
+            [
+                'type' => CustomerType::Company,
+                'name' => 'Marina Souza',
+                'email' => 'compras@acme.example',
+                'phone' => '(11) 97777-1234',
+                'company_name' => 'Acme Comunicação Visual LTDA',
+                'trade_name' => 'Acme Brindes',
             ],
         );
 

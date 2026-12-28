@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Enums\FulfillmentType;
+use App\Enums\OrderSource;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
@@ -29,6 +31,8 @@ class OrderService
                 'number' => $this->generateNumber(),
                 'user_id' => $user?->id,
                 'status' => OrderStatus::PendingReview,
+                'source' => OrderSource::Online,
+                'fulfillment' => FulfillmentType::Shipping,
                 'customer_name' => $data['customer_name'],
                 'customer_email' => $data['customer_email'],
                 'customer_phone' => $data['customer_phone'] ?? null,
